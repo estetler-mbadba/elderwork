@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Elderwork (demo)</title>
+<meta name="description" content="Elderwork is a two-minute weekly check-in across ten areas of life. This is a demo: your answers stay in your own browser.">
+<meta property="og:title" content="Elderwork (demo)">
+<meta property="og:description" content="A two-minute weekly check-in across ten areas of life. Try it and tell me what you think.">
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{color-scheme:light;--bg:#f5f5f7;--sf:#fff;--sf2:#f5f5f7;--ink:#1d1d1f;--mut:#6e6e73;--line:#e5e5ea;--acc:#0071e3;--ok:#248a3d;--low:#d70015;--warn:#b25000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+p{margin:0 0 12px}
+.in{max-width:720px;margin:0 auto;padding-inline:max(18px,5vw)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:12px;min-height:56px}
+.brand{font-weight:600;font-size:19px;margin-right:auto}
+@media(max-width:380px){.brand small{display:none}}
+.brand small{font-weight:500;font-size:12px;color:var(--mut);margin-left:6px;padding:2px 8px;border-radius:980px;background:var(--sf2)}
+.seg{display:inline-flex;background:var(--sf2);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--ink);font:500 14px/1 inherit;font-family:inherit;min-height:36px;padding:0 11px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.seg button[aria-selected=true]{background:var(--sf);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+main{padding-block:24px 120px}
+.view[hidden]{display:none}
+.card{background:var(--sf);border-radius:18px;padding:22px;margin-bottom:14px}
+.mut{color:var(--mut)}
+.lbl{font-size:13px;color:var(--mut);font-weight:500}
+/* intro */
+.hero{text-align:center;padding:20px 0 4px}
+.hero h1{font-size:clamp(42px,11vw,60px);font-weight:700;letter-spacing:-.035em}
+.hero p{font-size:clamp(18px,4.6vw,21px);color:var(--mut);margin:12px auto 0;max-width:30ch}
+.venn{display:block;width:min(100%,400px);margin:20px auto 4px}
+.venn text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+h2{font-size:24px;margin-bottom:10px}
+.mv{display:grid;gap:10px;margin-top:6px}
+.mv div{background:var(--sf2);border-radius:14px;padding:14px 16px}
+.mv h3{font-size:17px;margin-bottom:4px}
+.mv ul{list-style:none;margin:0;padding:0}
+.mv li{padding:2px 0;font-size:16px}.mv li span{color:var(--mut)}
+.mv .cap{background:transparent;border:1.5px solid var(--acc)}.mv .cap h3{color:var(--acc)}
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 8px}
+.lv div{text-align:center;padding:12px 4px;border-radius:12px;background:var(--sf2);font-weight:600;font-size:14px}
+.lv div small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.lv div:last-child{background:var(--acc);color:#fff}.lv div:last-child small{color:#ffffffcc}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 4px}
+.btn{font:600 16px/1 inherit;font-family:inherit;min-height:48px;padding:0 22px;border-radius:980px;border:0;background:var(--acc);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.sec{background:var(--sf2);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+.note{font-size:14px;color:var(--mut);text-align:center;margin-top:10px}
+/* check-in */
+.ck-head h1{font-size:clamp(28px,7vw,34px)}
+.ck-head p{margin:6px 0 16px;color:var(--mut)}
+.q{background:var(--sf);border-radius:18px;padding:18px;margin-bottom:12px}
+.qh{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.qh h2{font-size:20px;margin:0}
+.qh .gtag{font-size:13px;color:var(--mut)}
+.qh .sc{margin-left:auto;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--mut)}
+.qh .sc.set{color:var(--ink)}
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bands button{border:1.5px solid var(--line);background:var(--sf);color:var(--ink);border-radius:12px;min-height:58px;padding:8px 2px;font:500 13.5px/1.2 inherit;font-family:inherit;cursor:pointer}
+.bands button small{display:block;font-size:11.5px;color:var(--mut);font-weight:400;margin-top:3px}
+.bands button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--sf))}
+.desc{margin:12px 0 0;font-size:15px;color:var(--mut);min-height:1.5em}
+.fine{display:flex;align-items:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+.fine span{font-size:13px;color:var(--mut);flex-basis:100%}
+.fine button,.skip{min-height:36px;border-radius:980px;border:1.5px solid var(--line);background:var(--sf);color:var(--ink);font:500 14px/1 inherit;font-family:inherit;cursor:pointer;padding:0 12px}
+.fine button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.fine[hidden]{display:none}
+.skip{margin-top:12px;font-size:13px;color:var(--mut)}
+.skip[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)}
+.savebar .in{display:flex;align-items:center;gap:14px;min-height:68px;padding-bottom:env(safe-area-inset-bottom,0px)}
+.savebar[hidden]{display:none}
+.prog{flex:1;display:grid;gap:6px}
+.trk{position:relative;height:10px;background:var(--sf2);border-radius:5px}
+.prog .trk{height:6px}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--acc)}
+.fill.low{background:var(--low)}
+.ln{position:absolute;top:-5px;bottom:-5px;left:58.33%;width:1.5px;background:var(--mut);opacity:.6}
+.gh{position:absolute;top:-3px;width:2px;height:16px;background:var(--ink);opacity:.35;border-radius:1px}
+/* results */
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:480px){.res{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+.ring{width:156px;height:156px}
+.ring text{font-family:inherit;fill:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.kpi b{display:block;font-size:24px;font-weight:600;line-height:1.1}
+.kpi span{font-size:12px;color:var(--mut)}
+.grp h3{font-size:13px;color:var(--mut);font-weight:600;margin:14px 0 4px}
+.row{display:grid;grid-template-columns:6.6em minmax(0,1fr) 2.8em;gap:10px;align-items:center;padding:6px 0}
+.row .n{font-weight:500;font-size:15px}
+.v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.v small{display:block;font-size:12px;font-weight:500;color:var(--mut)}
+.up{color:var(--ok)!important}.dn{color:var(--low)!important}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut);margin-top:10px}
+.next{font-size:16px;margin:0}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:500;color:var(--mut);font-size:13px}
+th:first-child,td:first-child{text-align:left}
+td.low{color:var(--low);font-weight:600}
+.scroll{overflow-x:auto}
+/* reaction */
+.react h2{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{min-height:40px;border-radius:980px;border:1.5px solid var(--line);background:var(--sf);color:var(--ink);font:500 15px/1 inherit;font-family:inherit;cursor:pointer;padding:0 14px}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.react textarea{width:100%;font:16px/1.4 inherit;font-family:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--sf);color:var(--ink);min-height:84px;resize:vertical}
+.react .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.react .msg{font-size:14px;color:var(--mut);margin-top:10px;min-height:1.4em}
+footer{font-size:13px;color:var(--mut);margin:20px 0 0;line-height:1.5}
+footer button{font:inherit;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+</style></head><body>
+<div class="nav"><div class="in"><div class="brand">Elderwork<small>Demo</small></div>
+<div class="seg" role="tablist" aria-label="Views"><button id="t-intro" role="tab" aria-selected="true" data-v="intro">About</button><button id="t-checkin" role="tab" aria-selected="false" data-v="checkin">Try it</button><button id="t-results" role="tab" aria-selected="false" data-v="results">Results</button></div>
+</div></div>
+
+<main class="in">
+<!-- INTRO -->
+<section class="view" id="v-intro">
+<div class="hero">
+<h1>Elderwork</h1>
+<p>A weekly practice for growing, one area of life at a time, toward becoming an elder.</p>
+<svg class="venn" viewBox="0 0 400 330" role="img" aria-label="Three overlapping circles labeled Mystic, Monk and Warrior, with Craft at their center">
+<circle cx="200" cy="118" r="92" fill="#0071e3" opacity=".10" stroke="#0071e3" stroke-width="1.5"/>
+<circle cx="140" cy="212" r="92" fill="#0071e3" opacity=".10" stroke="#0071e3" stroke-width="1.5"/>
+<circle cx="260" cy="212" r="92" fill="#0071e3" opacity=".10" stroke="#0071e3" stroke-width="1.5"/>
+<text x="200" y="76" text-anchor="middle" font-size="20" font-weight="600" fill="#1d1d1f">Mystic</text>
+<text x="200" y="98" text-anchor="middle" font-size="13" fill="#6e6e73">inner life</text>
+<text x="104" y="246" text-anchor="middle" font-size="20" font-weight="600" fill="#1d1d1f">Monk</text>
+<text x="104" y="268" text-anchor="middle" font-size="13" fill="#6e6e73">love and community</text>
+<text x="296" y="246" text-anchor="middle" font-size="20" font-weight="600" fill="#1d1d1f">Warrior</text>
+<text x="296" y="268" text-anchor="middle" font-size="13" fill="#6e6e73">body, work, resources</text>
+<text x="200" y="186" text-anchor="middle" font-size="17" font-weight="700" fill="#0071e3">Craft</text>
+</svg>
+<div class="cta"><button class="btn" type="button" data-go="checkin">Try the two-minute check-in</button></div>
+<p class="note">This is a demo. Your answers stay in this browser on this device. Nothing is sent anywhere.</p>
+</div>
+
+<div class="card">
+<h2>The idea</h2>
+<p>Most of us grow in bursts in one part of life while another part quietly drifts. Elderwork looks at the whole life each week, honestly, so the growth is steady and balanced.</p>
+<p class="mut" style="margin:0">It rests on three movements. The mystic tends the inner life. The monk tends love and community. The warrior tends the body, the work and the resources. Craft sits at the center: whether all of it shows up in what you make and who you form.</p>
+</div>
+
+<div class="card">
+<h2>Ten areas</h2>
+<div class="mv">
+<div><h3>Mystic</h3><ul><li><b>Presence</b> <span>spiritual life</span></li><li><b>Study</b> <span>mind and learning</span></li><li><b>Equanimity</b> <span>inner steadiness</span></li></ul></div>
+<div><h3>Monk</h3><ul><li><b>Covenant</b> <span>your closest committed relationships</span></li><li><b>Blessing</b> <span>the next generation</span></li><li><b>Table</b> <span>friendship and community</span></li></ul></div>
+<div><h3>Warrior</h3><ul><li><b>Training</b> <span>body and health</span></li><li><b>Charge</b> <span>work and responsibility</span></li><li><b>Stewardship</b> <span>money and giving</span></li></ul></div>
+<div class="cap"><h3>Craft</h3><ul><li><b>What you make and who you form</b></li></ul></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Four levels</h2>
+<p>Each area is scored 1 to 12, in four levels.</p>
+<div class="lv"><div>Adrift<small>1 to 3</small></div><div>Awakening<small>4 to 6</small></div><div>Grounded<small>7 to 9</small></div><div>Elder<small>10 to 12</small></div></div>
+<p class="mut" style="margin:0">Seven is the line. The aim is not a perfect score. It is to see clearly and move one area up at a time.</p>
+</div>
+
+<div class="card react" id="react-intro"></div>
+</section>
+
+<!-- CHECK-IN -->
+<section class="view" id="v-checkin" hidden>
+<div class="ck-head"><h1 id="ckh">This week</h1><p>Tap the level that fits this week, then low, middle or high within it.</p></div>
+<div id="qs"></div>
+</section>
+
+<!-- RESULTS -->
+<section class="view" id="v-results" hidden>
+<div class="card" id="noresults" hidden>
+<h2>No check-in yet</h2>
+<p class="mut">It takes about two minutes. Your answers stay on this device.</p>
+<button class="btn" type="button" data-go="checkin">Start the check-in</button>
+</div>
+<div id="hasresults" hidden>
+<div class="card">
+<div class="res"><svg class="ring" id="ring" viewBox="0 0 156 156" role="img" aria-label="Average score"></svg>
+<div><div class="lbl" id="asof"></div><h1 id="verdict" style="font-size:clamp(26px,6vw,32px);margin-top:4px"></h1>
+<p class="mut" id="bandnote" style="margin:8px 0 0;font-size:15px"></p></div></div>
+<div class="kpis"><div class="kpi"><b id="kabove">–</b><span>Above the line</span></div><div class="kpi"><b id="kchg">–</b><span id="kchgl">Change</span></div><div class="kpi"><b id="klow" style="font-size:17px">–</b><span>Lowest</span></div></div>
+</div>
+<div class="card">
+<h2>Areas</h2>
+<div id="bars"></div>
+<div class="legend"><span>Blue: 7 or higher</span><span>Red: below the line</span><span>Tick: last time</span><span>Grey rule: 7</span></div>
+</div>
+<div class="card">
+<h2>One move for next week</h2>
+<p class="next" id="nextmove"></p>
+</div>
+<div class="card" id="histcard" hidden>
+<h2>Your history</h2>
+<div class="scroll"><table id="hist"></table></div>
+</div>
+</div>
+<div class="card react" id="react-results"></div>
+<footer>Elderwork is a personal project. The ten-area idea follows Michael Hyatt's life-balance work; the levels and wording here are original. This demo has no accounts and no server: check-ins are saved only in this browser's storage on this device, and only you can see them. <button type="button" id="wipe">Erase my demo data</button></footer>
+</section>
+</main>
+
+<div class="savebar" id="savebar" hidden><div class="in"><div class="prog"><span class="lbl" id="progt">0 of 10</span><div class="trk"><div class="fill" id="progf" style="width:0"></div></div></div><button class="btn" id="saveb" type="button" disabled>See results</button></div></div>
+
+<script>
+(()=>{
+/* Where reactions go. Leave blank and the visitor's own Messages or Mail app opens with the note filled in, and they pick the recipient. */
+const CONTACT={sms:"",email:""};
+
+const G={Mystic:["Spiritual","Intellectual","Emotional"],Monk:["Marital","Parental","Social"],Warrior:["Physical","Vocational","Financial"],Capstone:["Avocational"]};
+const N=Object.values(G).flat();
+const GRP=Object.fromEntries(Object.entries(G).flatMap(([g,a])=>a.map(n=>[n,g])));
+const LB={Spiritual:["Presence","spiritual life"],Intellectual:["Study","mind and learning"],Emotional:["Equanimity","inner steadiness"],Marital:["Covenant","closest committed relationships"],Parental:["Blessing","the next generation"],Social:["Table","friendship and community"],Avocational:["Craft","what you make and who you form"],Physical:["Training","body and health"],Vocational:["Charge","work and responsibility"],Financial:["Stewardship","money and giving"]};
+const L=n=>LB[n][0];
+const BL=["Adrift","Awakening","Grounded","Elder"];
+const R={"Spiritual":["Prayer has gone quiet. Practice is rare, and God feels more like an idea than a presence.","You return to prayer in bursts. You sense God at the edges but get pulled back into noise and striving.","A steady practice of stillness, Scripture and breath. You notice God in ordinary moments and come back quickly when you drift.","Prayer has become a way of seeing. You rest in God's presence through the day, and others draw on your steadiness."],"Intellectual":["Mind on autopilot. Scrolling replaces reading, and nothing is stretching you.","Curious in flashes. Many books started, few finished, ideas collected more than digested.","You read and study with focus, one thread at a time, and put what you learn to use.","Learning has turned into wisdom you can teach. You read deeply and help others make sense of things."],"Emotional":["Reactive most days. Worry, irritation or numbness run the show.","You notice your reactions, but usually after the fact, and recovery takes hours or days.","You catch yourself in the moment, name what you feel, and shift with curiosity instead of defense.","Equanimity is your usual state. You hold hard feelings, yours and others', without being run by them."],"Marital":["Your closest relationships run on autopilot. Conversations are logistics, and tension goes unspoken.","Good moments with the people closest to you, but time together is leftover time and repair is slow.","Protected time with the people you have committed to, honest conversation, and conflict that ends in understanding.","Bonds of deep trust. You pray, plan and dream with the people closest to you, and serve others from the strength of those bonds."],"Parental":["No one younger is receiving much from you. Where you are present, attention is elsewhere.","You show up for the big moments with children, family or younger people in your life, but real time with them is rare.","Regular one-on-one time with the young people in your life, whether your own children, family or those you mentor. They bring you real things, and you listen more than you fix.","You are a blessing-giver. Younger people seek your counsel, and you are releasing them well into their own lives."],"Social":["Friendship has thinned to colleagues and screens. No one really knows how you are.","A few good friends, but contact is irregular and usually on their initiative.","A small circle you see on purpose, who know your struggles and whom you show up for.","You host and hold community. People find belonging around your table and in your friendship."],"Avocational":["Nothing you make or tend carries your inner life, and no one is being formed by you, at work or outside it.","You have a craft in mind, a skill, a creative practice or a way of serving, but it gets leftover time and you rarely pass it on.","You practice a craft on purpose, often outside work, and you invest regularly in someone younger or newer.","Your craft carries your prayer, love and discipline. Others are being formed by what you make and how you make it."],"Physical":["Tired and heavy. Sleep, food and movement are neglected or on autopilot.","Good intentions in bursts: a hard push, then a fade, with sleep and eating swinging between extremes.","A sustainable rhythm: daily movement, real food, enough sleep, and rest days kept.","Your body is a trained, cared-for instrument. Strength, endurance and recovery are a quiet discipline, not a project."],"Vocational":["Work feels like survival. Little sense of calling, and the question of what is next drains energy.","Parts of the work fit your calling. You think often about change but have not decided what you would say yes to.","Clear about your calling and working on purpose, with an honest rule for what comes next.","Your work is an offering. You lead from calling, develop others, and hold position and title loosely."],"Financial":["Money is a source of worry or avoidance, and you do not look closely.","Getting by and partly on plan, but giving and saving are reactive.","A plan you agree on with those you share money with: giving, saving and spending on purpose.","Generous and free. Money serves your calling and the people you love, and rarely occupies your mind."]};
+const MOVE={Spiritual:"Set ten quiet minutes at the same time each day this week, and keep it even when it feels dry.",Intellectual:"Pick one book and read twenty pages a day. Put the phone in another room while you read.",Emotional:"Once a day, when you notice a strong reaction, stop and name it in one word before you respond.",Marital:"Protect one unhurried hour this week with the person closest to you, with no logistics on the agenda.",Parental:"Give one young person in your life a block of one-on-one time this week, on their terms.",Social:"Text one friend today and set a time to see them in person.",Avocational:"Give your craft one protected hour this week, and show someone younger part of how you do it.",Physical:"Move every day for at least fifteen minutes, and set a fixed bedtime for five nights.",Vocational:"Write one sentence that names your calling, and check one decision against it this week.",Financial:"Look at last month's spending for twenty minutes, and choose one thing to give or save on purpose."};
+const VERD=[[3,"Adrift","Start with the lowest area. One small, kept practice there matters more than a plan for all ten."],[6,"Awakening","Some areas are working. Build from them, and give the lowest one a single weekly practice."],[9,"Grounded","The rhythm is holding in most of life. Keep it, and lift the area that lags."],[12,"Elder","Most of life is in order. The work now is to hold it lightly and pass on what you have learned."]];
+const KEY="elderwork-demo-v1";
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const monday=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return ymd(d)};
+const pd=k=>{const [y,m,dd]=k.split("-").map(Number);return new Date(y,m-1,dd)};
+const fmt=(k,o={month:"short",day:"numeric"})=>pd(k).toLocaleDateString(undefined,o);
+const sgn=d=>d>0?"+"+d:d<0?"\u2212"+(-d):"0";
+const NA="na";
+const OPT=[];
+
+let store={weeks:[],draft:null,reaction:{chips:[],text:""}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")store={...store,...s}}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const rated=s=>N.filter(n=>s[n]&&s[n]!==NA);
+const avg=s=>{const r=rated(s);return r.length?r.reduce((a,n)=>a+s[n],0)/r.length:0};
+
+let cur={};
+function loadDraft(){const tw=store.weeks.find(w=>w.key===monday());cur=tw?{...tw.scores}:{};if(store.draft&&store.draft.key===monday())cur={...cur,...store.draft.s}}
+function saveDraft(){store.draft={key:monday(),s:cur};persist()}
+
+/* ---- check-in ---- */
+function qhtml(n){const v=cur[n],na=v===NA,b=v&&!na?Math.ceil(v/3)-1:-1,f=v&&!na?(v-1)%3:-1;
+ return `<div class="qh"><h2>${L(n)}</h2><span class="gtag">${LB[n][1]}</span><span class="sc${v?" set":""}">${na?"\u2013":v?esc(v):"\u2013"}</span></div>
+ <div class="bands" role="group" aria-label="${L(n)} level">${BL.map((l,i)=>`<button type="button" data-n="${n}" data-b="${i}" aria-pressed="${i===b}">${l}<small>${i*3+1}\u2013${i*3+3}</small></button>`).join("")}</div>
+ <p class="desc">${na?"Left out of your results.":b>=0?esc(R[n][b]):"Tap the level that fits this week."}</p>
+ <div class="fine" ${b<0?"hidden":""}><span>Within ${b>=0?BL[b].toLowerCase():""}:</span>${["Low","Middle","High"].map((l,i)=>`<button type="button" id="f-${n}-${i}" data-n="${n}" data-f="${i}" aria-pressed="${i===f}">${l} · ${b>=0?b*3+i+1:""}</button>`).join("")}</div>
+ ${OPT.includes(n)?`<button type="button" class="skip" data-n="${n}" data-na="1" aria-pressed="${na}">Doesn't apply</button>`:""}`}
+function checkin(){const tw=store.weeks.find(w=>w.key===monday());
+ $("ckh").textContent="Week of "+fmt(monday(),{month:"long",day:"numeric"})+(tw?" · saved":"");
+ $("qs").innerHTML=N.map(n=>`<div class="q" id="q-${n}">${qhtml(n)}</div>`).join("");prog()}
+function prog(){const k=N.filter(n=>cur[n]).length;$("progt").textContent=k+" of 10 answered";$("progf").style.width=k*10+"%";$("saveb").disabled=k<10||rated(cur).length===0}
+$("qs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=b.dataset.n;
+ if(b.dataset.na){cur[n]=cur[n]===NA?undefined:NA;if(!cur[n])delete cur[n]}
+ else if(b.dataset.b!=null){const bi=+b.dataset.b,ok=cur[n]&&cur[n]!==NA;const f=ok&&Math.ceil(cur[n]/3)-1===bi?(cur[n]-1)%3:1;cur[n]=bi*3+f+1}
+ else if(b.dataset.f!=null){const bi=Math.ceil(cur[n]/3)-1;cur[n]=bi*3+(+b.dataset.f)+1}
+ saveDraft();$("q-"+n).innerHTML=qhtml(n);prog();
+ const nb=$("q-"+n).querySelector(b.dataset.na?".skip":b.dataset.b!=null?`[data-b="${b.dataset.b}"]`:`[data-f="${b.dataset.f}"]`);nb?.focus({preventScroll:true})});
+$("saveb").addEventListener("click",()=>{const key=monday();store.weeks=store.weeks.filter(w=>w.key!==key);store.weeks.push({key,scores:{...cur},at:Date.now()});store.weeks.sort((a,b)=>a.key<b.key?-1:1);store.draft=null;persist();show("results")});
+
+/* ---- results ---- */
+function ring(a){const r=64,c=2*Math.PI*r,p=Math.max(0,Math.min(1,a/12));const col=a<=3?"var(--low)":a<=6?"var(--warn)":"var(--acc)";
+ $("ring").innerHTML=`<circle cx="78" cy="78" r="${r}" fill="none" stroke="var(--sf2)" stroke-width="13"/><circle cx="78" cy="78" r="${r}" fill="none" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 78 78)"/><text x="78" y="84" text-anchor="middle" font-size="38" font-weight="600">${a.toFixed(1)}</text><text x="78" y="106" text-anchor="middle" font-size="12" style="fill:var(--mut)">average of 12</text>`}
+function results(){const W=store.weeks;$("noresults").hidden=W.length>0;$("hasresults").hidden=!W.length;if(!W.length)return;
+ const c=W[W.length-1],p=W[W.length-2],s=c.scores,a=avg(s),pa=p?avg(p.scores):null,rs=rated(s);
+ ring(a);const vd=VERD.find(v=>a<=v[0]+.0001)||VERD[3];$("verdict").textContent=vd[1];$("bandnote").textContent=vd[2];
+ $("asof").textContent="Week of "+fmt(c.key,{month:"long",day:"numeric"});
+ $("kabove").textContent=rs.filter(n=>s[n]>=7).length+" of "+rs.length;
+ $("kchg").textContent=pa==null?"\u2013":(a-pa>0?"+":a-pa<0?"\u2212":"")+Math.abs(a-pa).toFixed(1);$("kchgl").textContent=p?"Since "+fmt(p.key):"First check-in";
+ const mn=Math.min(...rs.map(n=>s[n]));const lows=rs.filter(n=>s[n]===mn);$("klow").textContent=lows.map(L).join(", ");
+ $("bars").innerHTML=Object.entries(G).map(([g,arr])=>`<div class="grp"><h3>${g}</h3>`+arr.map(n=>{const v=s[n];if(v===NA)return `<div class="row"><div class="n">${L(n)}</div><div class="lbl">Doesn't apply</div><div></div></div>`;
+  const pv=p&&p.scores[n]&&p.scores[n]!==NA?+p.scores[n]:null,dl=pv==null?null:v-pv;
+  return `<div class="row"><div class="n">${L(n)}</div><div class="trk"><div class="fill${v<7?" low":""}" style="width:${v/12*100}%"></div>${pv!=null?`<div class="gh" style="left:calc(${pv/12*100}% - 1px)"></div>`:""}<div class="ln"></div></div><div class="v">${esc(v)}${dl!=null?`<small class="${dl>0?"up":dl<0?"dn":""}">${sgn(dl)}</small>`:""}</div></div>`}).join("")+"</div>").join("");
+ $("nextmove").textContent=L(lows[0])+" is your lowest area this week. "+MOVE[lows[0]];
+ $("histcard").hidden=W.length<2;
+ if(W.length>=2){const S=W.slice(-8);$("hist").innerHTML="<thead><tr><th>Area</th>"+S.map(w=>`<th>${esc(fmt(w.key))}</th>`).join("")+"</tr></thead><tbody>"+N.map(n=>`<tr><td>${L(n)}</td>`+S.map(w=>{const v=w.scores[n];return v===NA||v==null?"<td>\u2013</td>":`<td class="${v<7?"low":""}">${esc(v)}</td>`}).join("")+"</tr>").join("")+"<tr><td><b>Average</b></td>"+S.map(w=>`<td><b>${avg(w.scores).toFixed(1)}</b></td>`).join("")+"</tr></tbody>"}
+}
+$("wipe").addEventListener("click",()=>{try{localStorage.removeItem(KEY)}catch(e){}store={weeks:[],draft:null,reaction:{chips:[],text:""}};cur={};renderReact();show("intro")});
+
+/* ---- reaction (nothing is collected; it opens the visitor's own Messages or Mail) ---- */
+const CHIPS=["I'd use this weekly","Clear and easy","Made me think","Confusing in places","Too religious","Not religious enough","Not for me"];
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function reactHTML(id){return `<h2>What do you think?</h2><p class="mut" style="margin:0">Tap anything that fits, add a line if you like, then send it to me by text or email. Nothing is sent from this page.</p>
+ <div class="chips" role="group" aria-label="Quick reactions">${CHIPS.map((c,i)=>`<button type="button" data-c="${i}" aria-pressed="${store.reaction.chips.includes(i)}">${esc(c)}</button>`).join("")}</div>
+ <label class="lbl" for="rt-${id}">Anything else?</label>
+ <textarea id="rt-${id}" placeholder="What worked, what didn't, what you'd change">${esc(store.reaction.text)}</textarea>
+ <div class="acts"><a class="btn" data-send="sms" href="#">Text it</a><a class="btn sec" data-send="mail" href="#">Email it</a><button class="btn sec" type="button" data-send="copy">Copy</button></div>
+ <div class="msg" aria-live="polite"></div>`}
+function renderReact(){["intro","results"].forEach(id=>{$("react-"+id).innerHTML=reactHTML(id)})}
+function body(){const W=store.weeks,c=W[W.length-1];let t="Elderwork demo feedback\n";
+ if(store.reaction.chips.length)t+="\n"+store.reaction.chips.map(i=>"- "+CHIPS[i]).join("\n")+"\n";
+ if(store.reaction.text.trim())t+="\n"+store.reaction.text.trim()+"\n";
+ if(c)t+="\n(I tried the check-in: average "+avg(c.scores).toFixed(1)+" of 12.)";return t.trim()}
+document.addEventListener("click",e=>{const box=e.target.closest(".react");if(!box)return;
+ const ch=e.target.closest("[data-c]");if(ch){const i=+ch.dataset.c,a=store.reaction.chips;store.reaction.chips=a.includes(i)?a.filter(x=>x!==i):[...a,i];persist();document.querySelectorAll(`[data-c="${i}"]`).forEach(b=>b.setAttribute("aria-pressed",store.reaction.chips.includes(i)));return}
+ const sd=e.target.closest("[data-send]");if(!sd)return;const msg=box.querySelector(".msg");const b=body();
+ if(!store.reaction.chips.length&&!store.reaction.text.trim()){e.preventDefault();msg.textContent="Tap a reaction or write a line first.";return}
+ if(sd.dataset.send==="copy"){e.preventDefault();(navigator.clipboard?.writeText(b)||Promise.reject()).then(()=>msg.textContent="Copied. Paste it into a text to me.",()=>msg.textContent="Couldn't copy. Select the text above and copy it.");return}
+ const enc=encodeURIComponent(b);
+ sd.href=sd.dataset.send==="sms"?("sms:"+CONTACT.sms+(isIOS?"&":"?")+"body="+enc):("mailto:"+CONTACT.email+"?subject="+encodeURIComponent("Elderwork demo")+"&body="+enc);
+ msg.textContent=sd.dataset.send==="sms"?"Opening Messages\u2026":"Opening Mail\u2026"});
+document.addEventListener("input",e=>{if(e.target.matches(".react textarea")){store.reaction.text=e.target.value;persist();document.querySelectorAll(".react textarea").forEach(t=>{if(t!==e.target)t.value=e.target.value})}});
+
+/* ---- views ---- */
+const V=["intro","checkin","results"];
+function show(v){if(!V.includes(v))v="intro";V.forEach(x=>{$("v-"+x).hidden=x!==v;$("t-"+x).setAttribute("aria-selected",x===v)});$("savebar").hidden=v!=="checkin";
+ if(location.hash!=="#"+v)history.replaceState?.(null,"","#"+v);
+ if(v==="checkin"){loadDraft();checkin()}if(v==="results")results();scrollTo(0,0)}
+document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)show(g.dataset.go)});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+renderReact();show(location.hash.slice(1)||"intro");
+})();
+</script>
+</body></html>
