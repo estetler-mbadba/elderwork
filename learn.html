@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Elderwork: Learn</title>
+<meta name="claude:search" content="A phone-friendly learning guide for Elderwork, a weekly practice across ten areas of life. Short everyday stories show the three pulls toward approval, security and control and what drift looks like in each area, with a step back to center. Each area links to a circle of writers and thinkers with one reason and a first book each, plus a wider layer of formative voices. Clean white Apple-style page with tabs and expandable cards.">
+<style>
+:root{--bg:#f5f5f7;--sf:#fff;--sf2:#f5f5f7;--ink:#1d1d1f;--mut:#6e6e73;--line:#e5e5ea;--acc:#0071e3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0}
+p{margin:0 0 12px}
+.in{max-width:680px;margin:0 auto;padding-inline:max(18px,5vw)}
+.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav .in{display:flex;align-items:center;gap:10px;min-height:56px}
+.brand{font-weight:600;font-size:18px;margin-right:auto}
+.brand small{font-weight:500;font-size:12px;color:var(--mut);margin-left:6px;padding:2px 8px;border-radius:980px;background:var(--sf2)}
+@media(max-width:440px){.brand small{display:none}.seg button{padding:0 9px}}
+.seg{display:inline-flex;background:var(--sf2);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--ink);font:500 14px/1 inherit;font-family:inherit;min-height:36px;padding:0 11px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.seg button[aria-selected=true]{background:var(--sf);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+main{padding-block:24px 64px}
+.view[hidden]{display:none}
+h1{font-size:clamp(30px,7.5vw,40px);margin-bottom:10px}
+.lede{font-size:19px;color:var(--mut);margin-bottom:20px}
+.card{background:var(--sf);border-radius:18px;padding:20px;margin-bottom:14px}
+.card h2{font-size:22px;margin-bottom:6px}
+.tag{font-size:13px;color:var(--mut);font-weight:500;margin-bottom:10px}
+.story{border-left:3px solid var(--acc);padding:2px 0 2px 14px;margin:12px 0;font-size:16px}
+.k{font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 4px}
+.step{background:var(--sf2);border-radius:12px;padding:12px 14px;font-size:16px}
+.voices{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.voices button{min-height:36px;border-radius:980px;border:1.5px solid var(--line);background:var(--sf);color:var(--ink);font:500 14px/1 inherit;font-family:inherit;cursor:pointer;padding:0 12px}
+.voices button[aria-expanded=true]{border-color:var(--acc);color:var(--acc)}
+.vinfo{font-size:15px;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--sf2)}
+.vinfo[hidden]{display:none}
+.vinfo b{display:block;margin-bottom:2px}
+.vinfo i{display:block;color:var(--mut);margin-top:6px;font-style:normal;font-size:14px}
+details.area{background:var(--sf);border-radius:18px;margin-bottom:10px;padding:0 20px}
+details.area summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:64px;gap:8px}
+details.area summary::-webkit-details-marker{display:none}
+details.area summary h3{font-size:19px}
+details.area summary span{display:block;font-size:14px;color:var(--mut);font-weight:400;letter-spacing:0;margin-top:2px}
+details.area summary i{font-style:normal;color:var(--mut);transition:transform .2s}
+details.area[open] summary i{transform:rotate(90deg)}
+details.area .body{padding-bottom:18px}
+.grp{font-size:13px;font-weight:600;color:var(--mut);margin:20px 0 8px}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+button:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){details.area summary i{transition:none}}
+</style></head><body>
+<div class="nav"><div class="in"><a class="brand" href="./" style="color:inherit;text-decoration:none">Elderwork<small>Learn</small></a>
+<div class="seg" role="tablist" aria-label="Sections"><button role="tab" id="t-pulls" data-v="pulls" aria-selected="true">The pulls</button><button role="tab" id="t-areas" data-v="areas" aria-selected="false">Ten areas</button><button role="tab" id="t-voices" data-v="voices" aria-selected="false">Voices</button></div></div></div>
+
+<main class="in">
+<section class="view" id="v-pulls">
+<h1>What pulls us off center</h1>
+<p class="lede">Most weeks, something pulls. Usually it is one of three old needs: to be approved of, to feel secure, or to stay in control. None of them is bad. Trouble starts when one of them starts running the week.</p>
+<div id="pulls"></div>
+<p class="note">The stories on this page are composites written to illustrate, not real people. The three pulls follow Thomas Keating's "programs for happiness": esteem and affection, security and survival, power and control.</p>
+</section>
+
+<section class="view" id="v-areas" hidden>
+<h1>Ten areas, one life</h1>
+<p class="lede">Each area has a short story of drift, one step back to center, and a small circle of voices worth reading. Tap an area to open it, and tap a name to see why that voice is there.</p>
+<div id="areas"></div>
+</section>
+
+<section class="view" id="v-voices" hidden>
+<h1>The voices behind it</h1>
+<p class="lede">Beyond the circles sits a wider layer of writers who shaped how Elderwork sees a life: attention, silence, grief, calling and the soul's slow growth. They don't belong to any one area.</p>
+<div class="card"><div class="voices" id="form"></div><div class="vinfo" id="form-info" hidden></div></div>
+<p class="note">One book is suggested for each voice as a place to begin, not as required reading.</p>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const V={
+"Thich Nhat Hanh":["Made attention to the present moment practical in walking, eating and washing dishes.","The Miracle of Mindfulness"],
+"Mary Oliver":["Treated close attention to the world as a form of devotion.","Devotions"],
+"Carl Jung":["Mapped the inner work of the second half of life: meeting your shadow and becoming whole, not just successful.","Memories, Dreams, Reflections"],
+"David Abram":["Real presence is bodily and sensory, an exchange with the living world, not only a quiet mind.","The Spell of the Sensuous"],
+"Mortimer Adler":["Reading as active work, so books actually change your thinking.","How to Read a Book"],
+"Alan Jacobs":["Thinking honestly with other people and resisting tribal reflexes.","How to Think"],
+"Cal Newport":["Protecting deep, undistracted focus, with practical rules.","Deep Work"],
+"Viktor Frankl":["There is always a space between what happens and how you respond.","Man's Search for Meaning"],
+"Marcus Aurelius":["A working leader's private reminders to tend only what is his to control.","Meditations"],
+"James Baldwin":["Steadiness that comes from facing hard truths about yourself and your world.","The Fire Next Time"],
+"Francis Weller":["Grief as shared work rather than a private problem, and loss as a teacher.","The Wild Edge of Sorrow"],
+"John Gottman":["Relationships last through small daily turns toward each other and quick repair.","The Seven Principles for Making Marriage Work"],
+"bell hooks":["Love as a practice of care, respect and honesty, not a feeling.","All About Love"],
+"Wendell Berry":["Fidelity as staying put, to a person and a place, over a lifetime.","Hannah Coulter"],
+"Parker Palmer":["We teach and mentor out of who we are.","The Courage to Teach"],
+"Fred Rogers":["Unhurried, full attention to one person as the main tool for helping them grow.","The World According to Mister Rogers"],
+"Erik Erikson":["Generativity, investing in those who come after you, as the task of mature adulthood.","The Life Cycle Completed"],
+"Maya Angelou":["Decades of encouraging others by name and in person, with dignity.","Letter to My Daughter"],
+"Aristotle":["The highest friendship is two people helping each other become good.","Nicomachean Ethics"],
+"Priya Parker":["Bringing people together with real purpose.","The Art of Gathering"],
+"Martin Luther King Jr.":["The beloved community: a table wide enough for people who disagree.","Strength to Love"],
+"Brad Stulberg":["Groundedness instead of the cycle of overdoing it and burning out.","The Practice of Groundedness"],
+"Dan Buettner":["Long, healthy lives come from daily movement, simple food, purpose and people, built into ordinary life.","The Blue Zones"],
+"Matthew Walker":["Sleep underlies everything else.","Why We Sleep"],
+"David Whyte":["Work as a lifelong conversation between who you are and what the world asks of you.","Crossing the Unknown Sea"],
+"Edgar Schein":["Humble inquiry: leading by asking and helping others see their own situation.","Humble Inquiry"],
+"Ronald Heifetz":["Adaptive leadership: helping people do their own hard work instead of solving it for them.","Leadership on the Line"],
+"Morgan Housel":["Behavior and temperament matter more than financial knowledge.","The Psychology of Money"],
+"Vicki Robin":["Define \"enough\" and count money in hours of your life.","Your Money or Your Life"],
+"Bill Perkins":["Spend and give while it still matters.","Die With Zero"],
+"Kristi Nelson":["Gratitude as the counterweight to the pull toward security.","Wake Up Grateful"],
+"Toni Morrison":["An uncompromising standard for the work, alongside full responsibility for a life.","The Source of Self-Regard"],
+"Matthew Crawford":["Skilled, hands-on work builds attention and character.","Shop Class as Soulcraft"],
+"Mihaly Csikszentmihalyi":["Flow: when skill meets challenge and work becomes absorbing.","Flow"],
+"Jiddu Krishnamurti":["Watch your own mind directly, without leaning on any authority.","Freedom from the Known"],
+"Simone Weil":["Attention as the rarest and purest form of generosity.","Gravity and Grace"],
+"Hannah Arendt":["Harm grows from thoughtlessness; thinking for yourself is a moral act.","The Human Condition"],
+"Annie Dillard":["How we spend our days is how we spend our lives.","The Writing Life"],
+"Robert Bly":["A language for grief, initiation and becoming whole instead of merely strong.","Iron John"],
+"Michael Meade":["Every person carries a particular genius, and communities need elders to draw it out.","Fate and Destiny"],
+"James Hillman":["Each life has a calling to grow into, not a problem to fix.","The Soul's Code"],
+"Rainer Maria Rilke":["One older person patiently helping a younger one live the questions.","Letters to a Young Poet"],
+"David Chalmers":["Honesty about how little anyone knows about consciousness itself.","The Conscious Mind"],
+"Thomas Keating":["The three programs for happiness behind the pulls toward approval, security and control.","Open Mind, Open Heart"],
+"Max Picard":["Silence as a reality of its own, the ground that speech and attention come from.","The World of Silence"]};
+
+const PULLS=[
+ {n:"Approval",t:"the need to be liked, admired or reassured",s:"A manager rewrites a two-line email four times, then checks every few minutes for a reply. Nothing is wrong with the email. What she wants is to be told she is doing well.",l:"Saying yes to avoid disappointing someone. Replaying a conversation for hours. Feeling flat when no one notices your work.",p:"Do one good thing this week that no one will know about, and tell no one.",v:["Thomas Keating","James Baldwin","Hannah Arendt"]},
+ {n:"Security",t:"the need to feel safe and to have enough",s:"A father checks the retirement account three times on a bad market day and snaps at his kids at dinner. The account will be fine. The fear is running the evening.",l:"Hoarding time, money or plans. Worry that makes the decisions. Trouble giving anything away.",p:"Give something away that you would rather keep: an hour, some money, or a plan you are gripping.",v:["Kristi Nelson","Vicki Robin","Viktor Frankl"]},
+ {n:"Control",t:"the need to make people and outcomes go your way",s:"A team lead redoes a colleague's slides at midnight because they were not quite right. The colleague learns nothing, and the team lead is exhausted the next morning.",l:"Irritation when plans change. Doing it yourself because it is faster. Pushing harder when people resist.",p:"Each day, name one thing you will leave in someone else's hands, and leave it there.",v:["Marcus Aurelius","Ronald Heifetz","Edgar Schein"]}];
+
+const AREAS=[
+ {g:"Mystic",n:"Presence",t:"inner life",s:"Weeks go by without a quiet moment. The first thing in the morning is a phone, the last thing at night is a phone, and the days blur together.",p:"Ten unhurried minutes at the same time each day for prayer, meditation or simply sitting outside.",v:["Thich Nhat Hanh","Mary Oliver","Carl Jung","David Abram"]},
+ {g:"Mystic",n:"Study",t:"mind and learning",s:"Twelve books started this year, none finished. Most reading happens in thirty-second scrolls.",p:"One book, twenty pages a day, with the phone in another room.",v:["Mortimer Adler","Alan Jacobs","Cal Newport"]},
+ {g:"Mystic",n:"Equanimity",t:"steadiness",s:"A curt email at 4 p.m. ruins the evening. The reply gets drafted in your head through dinner and again at 2 a.m.",p:"When a strong feeling hits, name it in one word before you respond. If grief is underneath, let it be grief.",v:["Viktor Frankl","Marcus Aurelius","James Baldwin","Francis Weller"]},
+ {g:"Monk",n:"Covenant",t:"closest committed relationships",s:"Every conversation with the person closest to you this week was about schedules, groceries or who is driving.",p:"One unhurried hour together with nothing to get done.",v:["John Gottman","bell hooks","Wendell Berry"]},
+ {g:"Monk",n:"Planting",t:"helping others grow",s:"A younger colleague asked for advice in October. You meant to follow up. It is now December.",p:"Choose one person, of any age, and give them an unhurried hour on their terms.",v:["Parker Palmer","Fred Rogers","Erik Erikson","Maya Angelou"]},
+ {g:"Monk",n:"Table",t:"friendship and community",s:"If something went wrong tonight, you are not sure who you would call. The friends are real, but the contact has thinned to birthdays.",p:"Text one friend today and set a time to see them in person.",v:["Aristotle","Priya Parker","Martin Luther King Jr."]},
+ {g:"Warrior",n:"Training",t:"body and health",s:"A big burst in January, a pulled muscle in February, nothing by March. The pattern repeats every year.",p:"Move every day for fifteen minutes, keep two rest days, and set a fixed bedtime.",v:["Brad Stulberg","Dan Buettner","Matthew Walker"]},
+ {g:"Warrior",n:"Charge",t:"calling and the responsibilities you carry",s:"The work is fine, the title is fine, and something is missing. You think about leaving more than you think about the people who depend on you.",p:"Write one sentence that names your calling, and check one commitment this week against it.",v:["David Whyte","Edgar Schein","Ronald Heifetz"]},
+ {g:"Warrior",n:"Stewardship",t:"money and giving",s:"You have not looked at your spending in months, and you are a little afraid to. Giving happens only when someone asks.",p:"Twenty minutes with last month's spending, then one gift or saving decision made on purpose.",v:["Morgan Housel","Vicki Robin","Bill Perkins","Kristi Nelson"]},
+ {g:"Capstone",n:"Craft",t:"your skill and the quality of your work",s:"There is a skill you used to love, an instrument, a workshop or writing, and it has not been touched since the kids were small.",p:"One protected hour on your craft, working on the part you do not yet do well.",v:["Toni Morrison","Matthew Crawford","Mihaly Csikszentmihalyi"]}];
+const FORM=["Jiddu Krishnamurti","Simone Weil","Hannah Arendt","Annie Dillard","Robert Bly","Michael Meade","James Hillman","Rainer Maria Rilke","David Chalmers","Thomas Keating","Max Picard"];
+
+let uid=0;
+const chips=(names,box)=>`<div class="voices">${names.map(n=>`<button type="button" data-v="${esc(n)}" data-box="${box}" aria-expanded="false" aria-controls="${box}">${esc(n)}</button>`).join("")}</div><div class="vinfo" id="${box}" hidden></div>`;
+
+$("pulls").innerHTML=PULLS.map(p=>{const b="pv"+(uid++);return `<div class="card"><h2>${p.n}</h2><div class="tag">${p.t}</div>
+<div class="story">${esc(p.s)}</div>
+<div class="k">What it can look like</div><p style="margin:0;font-size:16px">${esc(p.l)}</p>
+<div class="k">A step back to center</div><div class="step">${esc(p.p)}</div>
+<div class="k">Voices on this</div>${chips(p.v,b)}</div>`}).join("");
+
+let lastG="";
+$("areas").innerHTML=AREAS.map(a=>{const b="av"+(uid++);const head=a.g!==lastG?`<div class="grp">${a.g}</div>`:"";lastG=a.g;
+ return head+`<details class="area"><summary><h3>${a.n}<span>${a.t}</span></h3><i aria-hidden="true">\u203A</i></summary><div class="body">
+<div class="story">${esc(a.s)}</div>
+<div class="k">A step back to center</div><div class="step">${esc(a.p)}</div>
+<div class="k">Circle of voices</div>${chips(a.v,b)}</div></details>`}).join("");
+
+$("form").outerHTML=chips(FORM,"form-info").replace('<div class="vinfo" id="form-info" hidden></div>','');
+
+document.addEventListener("click",e=>{const btn=e.target.closest("[data-v][data-box]");if(!btn)return;
+ const box=$(btn.dataset.box),n=btn.dataset.v,open=btn.getAttribute("aria-expanded")==="true";
+ btn.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-expanded","false"));
+ if(open){box.hidden=true;return}
+ btn.setAttribute("aria-expanded","true");box.hidden=false;
+ box.innerHTML=`<b>${esc(n)}</b>${esc(V[n][0])}<i>Begin with: ${esc(V[n][1])}</i>`});
+
+const VS=["pulls","areas","voices"];
+function show(v){if(!VS.includes(v))v="pulls";VS.forEach(x=>{$("v-"+x).hidden=x!==v;$("t-"+x).setAttribute("aria-selected",x===v)});if(location.hash!=="#"+v)history.replaceState?.(null,"","#"+v);scrollTo(0,0)}
+document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||"pulls");
+}
+</script>
+</body></html>

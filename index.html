@@ -15,10 +15,11 @@ p{margin:0 0 12px}
 .nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
 .nav .in{display:flex;align-items:center;gap:12px;min-height:56px}
 .brand{font-weight:600;font-size:19px;margin-right:auto}
-@media(max-width:380px){.brand small{display:none}}
+@media(max-width:440px){.brand small{display:none}.seg button{padding:0 9px}}
 .brand small{font-weight:500;font-size:12px;color:var(--mut);margin-left:6px;padding:2px 8px;border-radius:980px;background:var(--sf2)}
 .seg{display:inline-flex;background:var(--sf2);border-radius:10px;padding:3px;gap:2px}
 .seg button{border:0;background:transparent;color:var(--ink);font:500 14px/1 inherit;font-family:inherit;min-height:36px;padding:0 11px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.seg .lk{display:inline-flex;align-items:center;color:var(--acc);font:500 14px/1 inherit;font-family:inherit;min-height:36px;padding:0 10px;text-decoration:none;white-space:nowrap}
 .seg button[aria-selected=true]{background:var(--sf);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 main{padding-block:24px 120px}
 .view[hidden]{display:none}
@@ -112,7 +113,7 @@ footer{font-size:13px;color:var(--mut);margin:20px 0 0;line-height:1.5}
 footer button{font:inherit;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 </style></head><body>
 <div class="nav"><div class="in"><div class="brand">Elderwork<small>Demo</small></div>
-<div class="seg" role="tablist" aria-label="Views"><button id="t-intro" role="tab" aria-selected="true" data-v="intro">About</button><button id="t-checkin" role="tab" aria-selected="false" data-v="checkin">Try it</button><button id="t-results" role="tab" aria-selected="false" data-v="results">Results</button></div>
+<div class="seg" role="tablist" aria-label="Views"><button id="t-intro" role="tab" aria-selected="true" data-v="intro">About</button><button id="t-checkin" role="tab" aria-selected="false" data-v="checkin">Try it</button><button id="t-results" role="tab" aria-selected="false" data-v="results">Results</button><a class="lk" href="learn.html">Learn</a></div>
 </div></div>
 
 <main class="in">
@@ -133,7 +134,7 @@ footer button{font:inherit;color:var(--acc);background:none;border:0;padding:0;c
 <text x="296" y="268" text-anchor="middle" font-size="13" fill="#6e6e73">body, work, resources</text>
 <text x="200" y="186" text-anchor="middle" font-size="17" font-weight="700" fill="#0071e3">Craft</text>
 </svg>
-<div class="cta"><button class="btn" type="button" data-go="checkin">Try the two-minute check-in</button></div>
+<div class="cta"><button class="btn" type="button" data-go="checkin">Try the two-minute check-in</button><a class="btn sec" href="learn.html">Learn the ideas</a></div>
 <p class="note">This is a demo. Your answers stay in this browser on this device. Nothing is sent anywhere.</p>
 </div>
 
