@@ -43,6 +43,7 @@ details.area summary i{font-style:normal;color:var(--mut);transition:transform .
 details.area[open] summary i{transform:rotate(90deg)}
 details.area .body{padding-bottom:18px}
 .grp{font-size:13px;font-weight:600;color:var(--mut);margin:20px 0 8px}
+.signs{margin:0;padding-left:1.1em;font-size:16px}.signs li{padding:3px 0}
 .note{font-size:13px;color:var(--mut);margin-top:18px}
 button:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){details.area summary i{transition:none}}
@@ -60,7 +61,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,v
 
 <section class="view" id="v-areas" hidden>
 <h1>Ten areas, one life</h1>
-<p class="lede">Each area has a short story of drift, one step back to center, and a small circle of voices worth reading. Tap an area to open it, and tap a name to see why that voice is there.</p>
+<p class="lede">Each area has a short story of drift, a few signs of a grounded week, one step back to center, and a small circle of voices worth reading. Tap an area to open it, and tap a name to see why that voice is there.</p>
 <div id="areas"></div>
 </section>
 
@@ -129,6 +130,7 @@ const PULLS=[
  {n:"Security",t:"the need to feel safe and to have enough",s:"A father checks the retirement account three times on a bad market day and snaps at his kids at dinner. The account will be fine. The fear is running the evening.",l:"Hoarding time, money or plans. Worry that makes the decisions. Trouble giving anything away.",p:"Give something away that you would rather keep: an hour, some money, or a plan you are gripping.",v:["Kristi Nelson","Vicki Robin","Viktor Frankl"]},
  {n:"Control",t:"the need to make people and outcomes go your way",s:"A team lead redoes a colleague's slides at midnight because they were not quite right. The colleague learns nothing, and the team lead is exhausted the next morning.",l:"Irritation when plans change. Doing it yourself because it is faster. Pushing harder when people resist.",p:"Each day, name one thing you will leave in someone else's hands, and leave it there.",v:["Marcus Aurelius","Ronald Heifetz","Edgar Schein"]}];
 
+const SIGNS={"Presence": ["I have a set time for quiet most days.", "I spend time outdoors without my phone each week.", "I notice when I am rushing, and I slow down.", "I take one day a week for real rest."], "Study": ["I am reading a book I will actually finish.", "I spend time most weeks learning something on purpose.", "I talk ideas through with someone who thinks differently than I do.", "I keep scrolling and news to set times."], "Equanimity": ["I talk regularly with someone trained to help me sort through my thoughts and emotions, such as a counselor, coach or spiritual director.", "I can name what I am feeling while it is happening.", "I let myself grieve losses instead of pushing past them.", "I have a way to settle myself that works, such as a walk, slow breathing or journaling."], "Covenant": ["I have unhurried time each week with the person closest to me.", "We repair after a conflict within a day or two.", "I know what is weighing on them right now.", "I keep my promises to them, small ones too."], "Planting": ["I am investing in at least one person's growth.", "Someone has asked for my advice recently.", "I share what I know without needing credit.", "I ask more questions than I give answers."], "Table": ["I have seen a friend in person in the last two weeks.", "Two or three people know how I am really doing.", "I host or join a regular gathering.", "I reach out first, not only when others do."], "Training": ["I move my body most days.", "I sleep seven or more hours most nights.", "I eat mostly real food and drink enough water.", "I keep rest days and avoid swinging between extremes.", "I have had a checkup in the past year."], "Charge": ["I can say in one sentence what my work is for.", "I keep my commitments, or renegotiate them early.", "I say no to what I cannot carry well.", "The people who depend on me know what to expect from me."], "Stewardship": ["I know roughly what I spend each month.", "I give on purpose, not only when asked.", "I have savings set aside for emergencies.", "I talk openly about money with anyone it affects.", "I have a will or plan in place."], "Craft": ["I have a skill I am practicing on purpose.", "I set aside time for it each week.", "I am working on a part of it I do not yet do well.", "I am proud of the quality of something I made recently."]};
 const AREAS=[
  {g:"Mystic",n:"Presence",t:"inner life",s:"Weeks go by without a quiet moment. The first thing in the morning is a phone, the last thing at night is a phone, and the days blur together.",p:"Ten unhurried minutes at the same time each day for prayer, meditation or simply sitting outside.",v:["Thich Nhat Hanh","Mary Oliver","Carl Jung","David Abram"]},
  {g:"Mystic",n:"Study",t:"mind and learning",s:"Twelve books started this year, none finished. Most reading happens in thirty-second scrolls.",p:"One book, twenty pages a day, with the phone in another room.",v:["Mortimer Adler","Alan Jacobs","Cal Newport"]},
@@ -155,6 +157,7 @@ let lastG="";
 $("areas").innerHTML=AREAS.map(a=>{const b="av"+(uid++);const head=a.g!==lastG?`<div class="grp">${a.g}</div>`:"";lastG=a.g;
  return head+`<details class="area"><summary><h3>${a.n}<span>${a.t}</span></h3><i aria-hidden="true">\u203A</i></summary><div class="body">
 <div class="story">${esc(a.s)}</div>
+<div class="k">Signs of a grounded week</div><ul class="signs">${SIGNS[a.n].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
 <div class="k">A step back to center</div><div class="step">${esc(a.p)}</div>
 <div class="k">Circle of voices</div>${chips(a.v,b)}</div></details>`}).join("");
 
